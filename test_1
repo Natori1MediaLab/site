@@ -372,101 +372,8 @@
         }
 
         /* =========================================================
-           5. ヒーロー＆ポラロイド風フォトスライダー
+           5. 夜の星空レイヤー & 写真スクロールスライダー（index.txt仕様）
            ========================================================= */
-        .hero-section {
-            position: relative;
-            margin-top: 82px;
-            padding-top: 48px;
-            background: linear-gradient(180deg, var(--bg-sky-top) 0%, var(--bg-sky-bottom) 100%);
-            overflow: hidden;
-            transition: background 0.8s ease;
-        }
-
-        /* 昼の雲・夜の星と流れ星・ホタル */
-        .sky-decor {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            overflow: hidden;
-            z-index: 1;
-        }
-        .cloud {
-            position: absolute;
-            opacity: 0.88;
-            animation: floatCloud linear infinite;
-            transition: opacity 0.6s;
-        }
-        body.night-mode .cloud {
-            opacity: 0.14;
-        }
-        .cloud-1 { top: 24px; left: -160px; width: 130px; animation-duration: 38s; }
-        .cloud-2 { top: 68px; left: -200px; width: 100px; animation-duration: 28s; animation-delay: -10s; }
-        .cloud-3 { top: 18px; left: -180px; width: 150px; animation-duration: 46s; animation-delay: -22s; }
-
-        @keyframes floatCloud {
-            from { transform: translateX(-180px); }
-            to { transform: translateX(calc(100vw + 220px)); }
-        }
-
-        /* 小鳥 */
-        .bird {
-            position: absolute;
-            top: 42px;
-            left: -60px;
-            width: 34px;
-            animation: flyBird 22s linear infinite;
-            transition: opacity 0.5s;
-        }
-        body.night-mode .bird { opacity: 0; }
-        .bird .wing {
-            transform-origin: center;
-            animation: flap 0.45s ease-in-out infinite alternate;
-        }
-        @keyframes flap {
-            from { transform: scaleY(1); }
-            to { transform: scaleY(-0.6); }
-        }
-        @keyframes flyBird {
-            0% { transform: translate(-60px, 0); }
-            25% { transform: translate(28vw, -16px); }
-            50% { transform: translate(55vw, 10px); }
-            75% { transform: translate(82vw, -12px); }
-            100% { transform: translate(calc(100vw + 80px), 4px); }
-        }
-
-        /* 夜の太陽/月アイコン */
-        .celestial {
-            position: absolute;
-            top: 18px;
-            right: 7%;
-            width: 72px;
-            height: 72px;
-            z-index: 2;
-            transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s;
-        }
-        .sun-svg {
-            animation: spinSlow 24s linear infinite;
-        }
-        body.night-mode .sun-svg {
-            opacity: 0;
-            transform: translateY(40px) scale(0.4);
-            pointer-events: none;
-        }
-        .moon-svg {
-            opacity: 0;
-            transform: translateY(-40px) scale(0.4);
-        }
-        body.night-mode .moon-svg {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-        }
-        @keyframes spinSlow {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
-        /* 星空＆流れ星＆ホタル（ナイトモード時） */
         .night-sky-layer {
             position: fixed;
             inset: 0;
@@ -525,104 +432,36 @@
             85% { transform: translate(12px, -12px); opacity: 1; }
         }
 
-        /* ポラロイドスライダー */
+        /* スライダー（index.txtより移植） */
         .slider-container {
             width: 100%;
-            padding: 36px 0 64px;
+            height: 55vh;
             overflow: hidden;
             position: relative;
-            z-index: 5;
+            margin-top: 82px; /* 進捗バー6px + ヘッダー76px */
+            background: #eee;
+            z-index: 2;
+            transition: background 0.5s ease;
+        }
+        body.night-mode .slider-container {
+            background: #0f172a;
         }
         .slider-track {
             display: flex;
-            align-items: center;
-            gap: 24px;
-            width: max-content;
-            animation: scrollPolaroid 42s linear infinite;
-            padding: 12px 0;
+            width: calc(400px * 18);
+            animation: scroll 40s linear infinite;
         }
-        .slider-container:hover .slider-track,
-        .slider-container.paused .slider-track {
-            animation-play-state: paused;
-        }
-        @keyframes scrollPolaroid {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-
-        .polaroid {
-            background: #fff;
-            padding: 12px 12px 34px;
-            border-radius: 8px;
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
-            width: 260px;
-            flex-shrink: 0;
-            position: relative;
-            cursor: pointer;
-            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s;
-        }
-        .polaroid:nth-child(odd) { transform: rotate(-2.5deg); }
-        .polaroid:nth-child(even) { transform: rotate(2.5deg); }
-        .polaroid::before {
-            content: "";
-            position: absolute;
-            top: -11px;
-            left: 50%;
-            transform: translateX(-50%) rotate(-2deg);
-            width: 68px;
-            height: 20px;
-            background: rgba(244, 208, 63, 0.72);
-            border-radius: 2px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
-        }
-        .polaroid:hover, .polaroid.active {
-            transform: rotate(0deg) scale(1.09) translateY(-8px) !important;
-            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.25);
-            z-index: 20;
-        }
-        .polaroid img {
-            width: 100%;
-            height: 175px;
+        .slider-track img {
+            width: 400px;
+            height: 55vh;
             object-fit: cover;
-            border-radius: 4px;
-            display: block;
-            background: #e8f5e9;
-        }
-        .polaroid .caption {
-            position: absolute;
-            bottom: 8px;
-            left: 0;
-            width: 100%;
-            text-align: center;
-            font-size: 0.78rem;
-            font-weight: 800;
-            color: var(--scout-green);
-        }
-
-        /* ヒーロー下部の森・切り紙山ディバイダー */
-        .forest-divider {
-            position: relative;
-            width: 100%;
-            height: 92px;
-            z-index: 6;
-            margin-top: -32px;
-            line-height: 0;
-        }
-        .forest-divider svg {
-            width: 100%;
-            height: 100%;
+            flex-shrink: 0;
+            border-right: 4px solid var(--white);
             display: block;
         }
-        .sway-tree {
-            transform-box: fill-box;
-            transform-origin: bottom center;
-            animation: treeSway 4.2s ease-in-out infinite alternate;
-        }
-        .sway-tree.delay-1 { animation-delay: -1.2s; animation-duration: 5s; }
-        .sway-tree.delay-2 { animation-delay: -2.5s; animation-duration: 3.8s; }
-        @keyframes treeSway {
-            from { transform: rotate(-2.5deg); }
-            to { transform: rotate(2.5deg); }
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-400px * 9)); }
         }
 
         /* =========================================================
@@ -1363,12 +1202,26 @@
             .sp-br { display: inline; }
             .pc-br { display: none; }
 
-            .hero-section { margin-top: 76px; padding-top: 54px; }
+            /* スマホ用スライダー（index.txt仕様） */
+            .slider-container {
+                height: 40vh;
+                margin-top: 76px; /* 進捗バー6px + ヘッダー70px */
+            }
+            .slider-track {
+                width: calc(300px * 18);
+            }
+            .slider-track img {
+                width: 300px;
+                height: 40vh;
+            }
+            @keyframes scroll {
+                0% { transform: translateX(0); }
+                100% { transform: translateX(calc(-300px * 9)); }
+            }
+
             .badge-hud { top: 82px; font-size: 0.72rem; padding: 5px 12px; gap: 6px; }
             .badge-slot { width: 19px; height: 19px; font-size: 10px; }
 
-            .polaroid { width: 220px; }
-            .polaroid img { height: 148px; }
             .compass-btn { width: 54px; height: 54px; bottom: 16px; right: 16px; }
             .hidden-badge { width: 38px; height: 38px; }
         }
@@ -1449,84 +1302,26 @@
     </div>
 
     <!-- =====================================================
-         ヒーロー & ポラロイド風フォトスライダー
+         写真スクロール（index.txtより移植）
          ===================================================== -->
-    <section class="hero-section">
-        <!-- 空のデコレーション（雲・小鳥・太陽と月） -->
-        <div class="sky-decor" aria-hidden="true">
-            <svg class="cloud cloud-1" viewBox="0 0 120 60" fill="#ffffff">
-                <path d="M25,50 H95 A18,18 0 0,0 98,16 A24,24 0 0,0 52,12 A18,18 0 0,0 24,22 A15,15 0 0,0 25,50 Z"/>
-            </svg>
-            <svg class="cloud cloud-2" viewBox="0 0 120 60" fill="#ffffff">
-                <path d="M25,50 H95 A18,18 0 0,0 98,16 A24,24 0 0,0 52,12 A18,18 0 0,0 24,22 A15,15 0 0,0 25,50 Z"/>
-            </svg>
-            <svg class="cloud cloud-3" viewBox="0 0 120 60" fill="#ffffff">
-                <path d="M25,50 H95 A18,18 0 0,0 98,16 A24,24 0 0,0 52,12 A18,18 0 0,0 24,22 A15,15 0 0,0 25,50 Z"/>
-            </svg>
-
-            <svg class="bird" viewBox="0 0 40 24" fill="none">
-                <path class="wing" d="M2 16 Q11 2 20 14 Q29 2 38 16" stroke="#2e5a27" stroke-width="3.2" stroke-linecap="round"/>
-            </svg>
-
-            <!-- 太陽 -->
-            <svg class="celestial sun-svg" viewBox="0 0 80 80">
-                <circle cx="40" cy="40" r="18" fill="#f4d03f"/>
-                <g stroke="#f4d03f" stroke-width="4.5" stroke-linecap="round">
-                    <line x1="40" y1="8" x2="40" y2="16"/>
-                    <line x1="40" y1="64" x2="40" y2="72"/>
-                    <line x1="8" y1="40" x2="16" y2="40"/>
-                    <line x1="64" y1="40" x2="72" y2="40"/>
-                    <line x1="17" y1="17" x2="23" y2="23"/>
-                    <line x1="57" y1="57" x2="63" y2="63"/>
-                    <line x1="17" y1="63" x2="23" y2="57"/>
-                    <line x1="57" y1="23" x2="63" y2="17"/>
-                </g>
-            </svg>
-
-            <!-- 三日月 -->
-            <svg class="celestial moon-svg" viewBox="0 0 80 80">
-                <path d="M52 14 A26 26 0 1 0 64 56 A20 20 0 1 1 52 14 Z" fill="#fef08a"/>
-                <circle cx="24" cy="22" r="2.5" fill="#fff"/>
-                <circle cx="58" cy="28" r="2" fill="#fff"/>
-            </svg>
+    <div class="slider-container">
+        <div class="slider-track">
+            <img src="photo1.jpg" alt="P1"><img src="photo2.jpg" alt="P2"><img src="photo3.jpg" alt="P3">
+            <img src="photo4.jpg" alt="P4"><img src="photo5.jpg" alt="P5"><img src="photo6.jpg" alt="P6">
+            <img src="photo7.jpg" alt="P7"><img src="photo8.jpg" alt="P8"><img src="photo9.jpg" alt="P9">
+            <img src="photo1.jpg" alt="P1"><img src="photo2.jpg" alt="P2"><img src="photo3.jpg" alt="P3">
+            <img src="photo4.jpg" alt="P4"><img src="photo5.jpg" alt="P5"><img src="photo6.jpg" alt="P6">
+            <img src="photo7.jpg" alt="P7"><img src="photo8.jpg" alt="P8"><img src="photo9.jpg" alt="P9">
         </div>
 
         <!-- 隠れバッジ1：テント -->
-        <button type="button" class="hidden-badge" data-badge="0" data-emoji="⛺" style="bottom: 112px; left: 24px;" aria-label="ひみつのテントバッジを見つける">
+        <button type="button" class="hidden-badge" data-badge="0" data-emoji="⛺" style="bottom: 18px; left: 24px;" aria-label="ひみつのテントバッジを見つける">
             <svg viewBox="0 0 48 48" fill="none">
                 <path d="M24 6 L44 40 H4 Z" fill="#e67e22" stroke="#2e5a27" stroke-width="3" stroke-linejoin="round"/>
                 <path d="M24 18 L31 40 H17 Z" fill="#2e5a27"/>
             </svg>
         </button>
-
-        <!-- ポラロイドスライダー（JSでphoto1〜9×2周を自動生成＋SVGフォールバック） -->
-        <div class="slider-container" id="slider-container">
-            <div class="slider-track" id="slider-track"></div>
-        </div>
-
-        <!-- 切り紙風の山＆ゆらゆら揺れるもみの木ディバイダー -->
-        <div class="forest-divider" aria-hidden="true">
-            <svg viewBox="0 0 1200 110" preserveAspectRatio="none">
-                <path d="M0,70 Q150,20 320,65 T660,55 T1000,68 T1200,45 L1200,110 L0,110 Z" fill="var(--hill-back)"/>
-                <!-- 揺れる木々 -->
-                <g class="sway-tree">
-                    <polygon points="85,82 110,20 135,82" fill="#2e5a27"/>
-                    <rect x="106" y="80" width="8" height="14" fill="#6d4c41"/>
-                </g>
-                <g class="sway-tree delay-1">
-                    <polygon points="150,86 168,40 186,86" fill="#3a7531"/>
-                </g>
-                <g class="sway-tree delay-2">
-                    <polygon points="1030,84 1054,22 1078,84" fill="#2e5a27"/>
-                    <rect x="1050" y="80" width="8" height="14" fill="#6d4c41"/>
-                </g>
-                <g class="sway-tree delay-1">
-                    <polygon points="1095,88 1112,46 1129,88" fill="#4a8c3f"/>
-                </g>
-                <path d="M0,85 Q200,48 420,82 T860,78 T1200,74 L1200,110 L0,110 Z" fill="var(--bg-section-white)"/>
-            </svg>
-        </div>
-    </section>
+    </div>
 
     <!-- =====================================================
          キャッチコピー（1文字ずつバウンド）
@@ -1800,7 +1595,7 @@
 
     <!-- フッター -->
     <footer>
-        <div class="copyright">&copy; 2026 ボーイスカウト名取第1団</div>
+        <div class="copyright">© 2026 ボーイスカウト名取第1団</div>
         <div class="footer-note">自然の中で、仲間と一緒に、わくわくする毎日を。</div>
     </footer>
 
@@ -1961,7 +1756,7 @@
         });
 
         /* =========================================================
-           4. ポラロイド風フォトスライダー & 9種のSVGフォールバック
+           4. スライダー画像のSVGフォールバック（photo1〜9がない場合用）
            ========================================================= */
         function makeScoutSvgDataUri(title, bg1, bg2, artwork) {
             const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220">
@@ -1978,125 +1773,65 @@
             return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
         }
 
-        const photos = [
-            {
-                src: 'photo1.jpg',
-                caption: '⛺ テント設営',
-                fallback: makeScoutSvgDataUri('みんなでテント設営！', '#a8e6cf', '#dcedc1',
-                    `<path d="M0 165 Q160 130 320 165 V220 H0 Z" fill="#7cb342"/>
-                     <polygon points="160,55 245,170 75,170" fill="#e67e22" stroke="#2e5a27" stroke-width="4"/>
-                     <polygon points="160,96 184,170 136,170" fill="#2e5a27"/>
-                     <circle cx="62" cy="54" r="20" fill="#f4d03f"/>`)
-            },
-            {
-                src: 'photo2.jpg',
-                caption: '🥾 ハイキング',
-                fallback: makeScoutSvgDataUri('元気にハイキング！', '#b3e5fc', '#e1f5fe',
-                    `<polygon points="20,175 110,60 200,175" fill="#558b2f"/>
-                     <polygon points="140,175 230,48 310,175" fill="#2e7d32"/>
-                     <path d="M0 170 Q160 140 320 170 V220 H0 Z" fill="#aed581"/>
-                     <path d="M120 170 Q165 130 145 100" stroke="#fff3e0" stroke-width="10" fill="none" stroke-linecap="round"/>`)
-            },
-            {
-                src: 'photo3.jpg',
-                caption: '🔥 キャンプファイヤー',
-                fallback: makeScoutSvgDataUri('わくわくキャンプファイヤー', '#1a237e', '#3949ab',
-                    `<circle cx="50" cy="40" r="3" fill="#fff"/><circle cx="260" cy="50" r="3" fill="#fff"/>
-                     <rect x="0" y="165" width="320" height="55" fill="#2e5a27"/>
-                     <path d="M160 65 C195 105 200 138 188 158 H132 C120 138 125 105 160 65 Z" fill="#ff7043"/>
-                     <path d="M160 100 C178 122 180 142 174 156 H146 C140 142 142 122 160 100 Z" fill="#f4d03f"/>
-                     <rect x="112" y="156" width="96" height="14" rx="6" fill="#6d4c41"/>`)
-            },
-            {
-                src: 'photo4.jpg',
-                caption: '🍛 カレー作り',
-                fallback: makeScoutSvgDataUri('飯盒炊爨カレー作り！', '#fff9c4', '#ffe082',
-                    `<rect x="0" y="160" width="320" height="60" fill="#a5d6a7"/>
-                     <rect x="95" y="95" width="130" height="70" rx="16" fill="#607d8b"/>
-                     <ellipse cx="160" cy="100" rx="58" ry="16" fill="#d97706"/>
-                     <circle cx="140" cy="100" r="6" fill="#ff7043"/>
-                     <circle cx="176" cy="98" r="5" fill="#f4d03f"/>
-                     <path d="M135 80 Q130 62 140 50" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
-                     <path d="M175 80 Q170 62 180 50" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>`)
-            },
-            {
-                src: 'photo5.jpg',
-                caption: '🪢 ロープワーク',
-                fallback: makeScoutSvgDataUri('チャレンジ！ロープワーク', '#e8f5e9', '#c8e6c9',
-                    `<circle cx="160" cy="105" r="52" fill="none" stroke="#d4a373" stroke-width="18"/>
-                     <path d="M90 145 Q160 55 230 145" fill="none" stroke="#bc6c25" stroke-width="12" stroke-linecap="round"/>
-                     <path d="M90 65 Q160 155 230 65" fill="none" stroke="#dda15e" stroke-width="10" stroke-linecap="round"/>`)
-            },
-            {
-                src: 'photo6.jpg',
-                caption: '🌟 星空観察',
-                fallback: makeScoutSvgDataUri('満天の星空観察', '#0f172a', '#1e293b',
-                    `<path d="M220 35 A26 26 0 1 0 240 80 A20 20 0 1 1 220 35 Z" fill="#fef08a"/>
-                     <circle cx="70" cy="50" r="4" fill="#f4d03f"/><circle cx="120" cy="36" r="3" fill="#fff"/>
-                     <circle cx="160" cy="70" r="4" fill="#f4d03f"/><circle cx="95" cy="105" r="3" fill="#fff"/>
-                     <path d="M0 160 Q160 125 320 160 V220 H0 Z" fill="#1b3b22"/>`)
-            },
-            {
-                src: 'photo7.jpg',
-                caption: '🌊 川あそび',
-                fallback: makeScoutSvgDataUri('すずしい川あそび！', '#81d4fa', '#b3e5fc',
-                    `<path d="M0 110 Q80 90 160 110 T320 110 V220 H0 Z" fill="#0288d1"/>
-                     <path d="M0 140 Q80 120 160 140 T320 140 V220 H0 Z" fill="#29b6f6"/>
-                     <circle cx="70" cy="48" r="18" fill="#f4d03f"/>
-                     <path d="M120 130 L180 100 L195 130 Z" fill="#fff"/>`)
-            },
-            {
-                src: 'photo8.jpg',
-                caption: '🔭 バードウォッチング',
-                fallback: makeScoutSvgDataUri('双眼鏡で鳥を見つけよう！', '#dcedc8', '#f0f4c3',
-                    `<rect x="92" y="70" width="52" height="72" rx="14" fill="#3498db" stroke="#2e5a27" stroke-width="5"/>
-                     <rect x="176" y="70" width="52" height="72" rx="14" fill="#3498db" stroke="#2e5a27" stroke-width="5"/>
-                     <rect x="142" y="88" width="36" height="22" fill="#f4d03f" stroke="#2e5a27" stroke-width="4"/>
-                     <path d="M140 42 Q150 28 160 40 Q170 28 180 42" stroke="#2e5a27" stroke-width="4" fill="none" stroke-linecap="round"/>`)
-            },
-            {
-                src: 'photo9.jpg',
-                caption: '🚩 朝の集い・旗掲揚',
-                fallback: makeScoutSvgDataUri('朝の集い・旗掲揚', '#ffe0b2', '#fff3e0',
-                    `<circle cx="240" cy="54" r="24" fill="#f4d03f"/>
-                     <rect x="110" y="34" width="10" height="145" rx="4" fill="#8d6e63"/>
-                     <path d="M120 42 L205 64 L120 88 Z" fill="#2e5a27"/>
-                     <path d="M0 165 Q160 140 320 165 V220 H0 Z" fill="#7cb342"/>`)
-            }
+        const sliderFallbacks = [
+            makeScoutSvgDataUri('みんなでテント設営！', '#a8e6cf', '#dcedc1',
+                `<path d="M0 165 Q160 130 320 165 V220 H0 Z" fill="#7cb342"/>
+                 <polygon points="160,55 245,170 75,170" fill="#e67e22" stroke="#2e5a27" stroke-width="4"/>
+                 <polygon points="160,96 184,170 136,170" fill="#2e5a27"/>
+                 <circle cx="62" cy="54" r="20" fill="#f4d03f"/>`),
+            makeScoutSvgDataUri('元気にハイキング！', '#b3e5fc', '#e1f5fe',
+                `<polygon points="20,175 110,60 200,175" fill="#558b2f"/>
+                 <polygon points="140,175 230,48 310,175" fill="#2e7d32"/>
+                 <path d="M0 170 Q160 140 320 170 V220 H0 Z" fill="#aed581"/>
+                 <path d="M120 170 Q165 130 145 100" stroke="#fff3e0" stroke-width="10" fill="none" stroke-linecap="round"/>`),
+            makeScoutSvgDataUri('わくわくキャンプファイヤー', '#1a237e', '#3949ab',
+                `<circle cx="50" cy="40" r="3" fill="#fff"/><circle cx="260" cy="50" r="3" fill="#fff"/>
+                 <rect x="0" y="165" width="320" height="55" fill="#2e5a27"/>
+                 <path d="M160 65 C195 105 200 138 188 158 H132 C120 138 125 105 160 65 Z" fill="#ff7043"/>
+                 <path d="M160 100 C178 122 180 142 174 156 H146 C140 142 142 122 160 100 Z" fill="#f4d03f"/>
+                 <rect x="112" y="156" width="96" height="14" rx="6" fill="#6d4c41"/>`),
+            makeScoutSvgDataUri('飯盒炊爨カレー作り！', '#fff9c4', '#ffe082',
+                `<rect x="0" y="160" width="320" height="60" fill="#a5d6a7"/>
+                 <rect x="95" y="95" width="130" height="70" rx="16" fill="#607d8b"/>
+                 <ellipse cx="160" cy="100" rx="58" ry="16" fill="#d97706"/>
+                 <circle cx="140" cy="100" r="6" fill="#ff7043"/>
+                 <circle cx="176" cy="98" r="5" fill="#f4d03f"/>
+                 <path d="M135 80 Q130 62 140 50" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
+                 <path d="M175 80 Q170 62 180 50" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>`),
+            makeScoutSvgDataUri('チャレンジ！ロープワーク', '#e8f5e9', '#c8e6c9',
+                `<circle cx="160" cy="105" r="52" fill="none" stroke="#d4a373" stroke-width="18"/>
+                 <path d="M90 145 Q160 55 230 145" fill="none" stroke="#bc6c25" stroke-width="12" stroke-linecap="round"/>
+                 <path d="M90 65 Q160 155 230 65" fill="none" stroke="#dda15e" stroke-width="10" stroke-linecap="round"/>`),
+            makeScoutSvgDataUri('満天の星空観察', '#0f172a', '#1e293b',
+                `<path d="M220 35 A26 26 0 1 0 240 80 A20 20 0 1 1 220 35 Z" fill="#fef08a"/>
+                 <circle cx="70" cy="50" r="4" fill="#f4d03f"/><circle cx="120" cy="36" r="3" fill="#fff"/>
+                 <circle cx="160" cy="70" r="4" fill="#f4d03f"/><circle cx="95" cy="105" r="3" fill="#fff"/>
+                 <path d="M0 160 Q160 125 320 160 V220 H0 Z" fill="#1b3b22"/>`),
+            makeScoutSvgDataUri('すずしい川あそび！', '#81d4fa', '#b3e5fc',
+                `<path d="M0 110 Q80 90 160 110 T320 110 V220 H0 Z" fill="#0288d1"/>
+                 <path d="M0 140 Q80 120 160 140 T320 140 V220 H0 Z" fill="#29b6f6"/>
+                 <circle cx="70" cy="48" r="18" fill="#f4d03f"/>
+                 <path d="M120 130 L180 100 L195 130 Z" fill="#fff"/>`),
+            makeScoutSvgDataUri('双眼鏡で鳥を見つけよう！', '#dcedc8', '#f0f4c3',
+                `<rect x="92" y="70" width="52" height="72" rx="14" fill="#3498db" stroke="#2e5a27" stroke-width="5"/>
+                 <rect x="176" y="70" width="52" height="72" rx="14" fill="#3498db" stroke="#2e5a27" stroke-width="5"/>
+                 <rect x="142" y="88" width="36" height="22" fill="#f4d03f" stroke="#2e5a27" stroke-width="4"/>
+                 <path d="M140 42 Q150 28 160 40 Q170 28 180 42" stroke="#2e5a27" stroke-width="4" fill="none" stroke-linecap="round"/>`),
+            makeScoutSvgDataUri('朝の集い・旗掲揚', '#ffe0b2', '#fff3e0',
+                `<circle cx="240" cy="54" r="24" fill="#f4d03f"/>
+                 <rect x="110" y="34" width="10" height="145" rx="4" fill="#8d6e63"/>
+                 <path d="M120 42 L205 64 L120 88 Z" fill="#2e5a27"/>
+                 <path d="M0 165 Q160 140 320 165 V220 H0 Z" fill="#7cb342"/>`)
         ];
 
-        const sliderTrack = document.getElementById('slider-track');
-        const sliderContainer = document.getElementById('slider-container');
-        // 無限ループのため2回並べる
-        [...photos, ...photos].forEach((item) => {
-            const card = document.createElement('div');
-            card.className = 'polaroid';
-            const img = document.createElement('img');
-            img.src = item.src;
-            img.alt = item.caption;
-            img.onerror = function() {
-                this.onerror = null;
-                this.src = item.fallback;
-            };
-            const cap = document.createElement('div');
-            cap.className = 'caption';
-            cap.textContent = item.caption;
-            card.appendChild(img);
-            card.appendChild(cap);
-
-            card.addEventListener('click', (e) => {
-                e.stopPropagation();
-                const wasActive = card.classList.contains('active');
-                document.querySelectorAll('.polaroid.active').forEach(p => p.classList.remove('active'));
-                if (!wasActive) {
-                    card.classList.add('active');
-                    sliderContainer.classList.add('paused');
-                    playPop();
-                } else {
-                    sliderContainer.classList.remove('paused');
-                }
-            });
-            sliderTrack.appendChild(card);
+        document.querySelectorAll('.slider-track img').forEach((img, index) => {
+            const fallback = sliderFallbacks[index % sliderFallbacks.length];
+            img.addEventListener('error', () => {
+                img.src = fallback;
+            }, { once: true });
+            if (img.complete && img.naturalWidth === 0) {
+                img.src = fallback;
+            }
         });
 
         /* =========================================================
@@ -2327,7 +2062,7 @@
 
         // 背景クリックで小さな星や葉っぱが弾けるやさしいエフェクト
         document.addEventListener('click', (e) => {
-            if (e.target.closest('a, button, .polaroid, .campfire-svg-box')) return;
+            if (e.target.closest('a, button, .campfire-svg-box')) return;
             spawnBurst(e.clientX, e.clientY, ['✨', '🍃', '⭐'], 4);
         });
     </script>
